@@ -1,0 +1,27 @@
+{
+  "product_name": "Aigentis",
+  "domain": "aigentis.co",
+  "domain_price": 12,
+  "domain_available": "unknown",
+  "alternatives": [],
+  "palette_name": "sunset",
+  "brand": {
+    "primary": "#f97316",
+    "primaryDark": "#ea580c",
+    "accent": "#ef4444",
+    "gradient": "from-orange-500 to-red-500",
+    "gradientHover": "from-orange-400 to-red-400",
+    "surface": "#0A0A0F",
+    "surfaceLight": "#111118"
+  },
+  "tagline": "Master your AI agents with total clarity",
+  "mission": "Empower mid-market companies to confidently govern and optimize their AI agents by providing lightweight, affordable tools to track actions, permissions, and costs. We reduce compliance risks and operational blind spots in complex AI-driven workflows.",
+  "description": "Agent-Audit delivers intuitive analytics and governance for organizations managing multiple AI agents. Our platform provides real-time visibility into AI actions, approvals, and spending to keep your business compliant and efficient.",
+  "logo_initials": "A",
+  "template": "dashboard",
+  "competitors": [
+    "rejected actions",
+    "Compliance"
+  ],
+  "vertical": "analytics"
+}

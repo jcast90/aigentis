@@ -1,0 +1,350 @@
+{
+  "name": "Aigentis",
+  "tagline": "Master your AI agents with total clarity",
+  "description": "Track, approve, and control AI agent actions and costs with a simple self-serve SaaS tool.",
+  "domain": "aigentis.co",
+  "flags": {
+    "waitlistMode": false,
+    "mvpReady": true
+  },
+  "brand": {
+    "primary": "#f97316",
+    "primaryDark": "#ea580c",
+    "accent": "#ef4444",
+    "gradient": "from-orange-500 to-red-500",
+    "gradientHover": "from-orange-400 to-red-400",
+    "surface": "#0A0A0F",
+    "surfaceLight": "#111118"
+  },
+  "landing": {
+    "headline": "Govern Your AI Agents with Confidence",
+    "subheadline": "Real-time audit trails, approvals, and cost tracking for AI workflows.",
+    "painStats": [
+      {
+        "stat": "50%",
+        "label": "of AI usage is unapproved"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Connect Your AI Agents",
+        "desc": "Use our API proxy to intercept all AI requests and responses."
+      },
+      {
+        "title": "Monitor Activity",
+        "desc": "View searchable, real-time feeds of AI actions and costs."
+      },
+      {
+        "title": "Enforce Compliance",
+        "desc": "Create flagging rules and approve actions via Slack notifications."
+      }
+    ],
+    "painPoints": [
+      "Lack of visibility into AI agent actions",
+      "Uncontrolled AI spending and compliance risks",
+      "Complex enterprise tools that are slow to deploy"
+    ],
+    "pricing": [
+      {
+        "plan": "Starter",
+        "price": "$29",
+        "period": "/mo",
+        "desc": "Up to 5 AI agents, 90-day logs, basic dashboards",
+        "features": [
+          "Up to 5 AI agent sources",
+          "90-day log retention",
+          "Basic activity feed dashboard",
+          "Cost and usage reporting"
+        ],
+        "highlighted": false
+      },
+      {
+        "plan": "Growth",
+        "price": "$49",
+        "period": "/mo",
+        "desc": "Up to 25 AI agents, 1-year logs, approval workflows, Slack notifications",
+        "features": [
+          "Up to 25 AI agent sources",
+          "1-year log retention",
+          "Approval workflows with flagging rules",
+          "Slack DM notifications for approvals"
+        ],
+        "highlighted": true
+      },
+      {
+        "plan": "Compliance",
+        "price": "$99",
+        "period": "/mo",
+        "desc": "Unlimited agents, custom log retention, SOC 2 export, API access",
+        "features": [
+          "Unlimited AI agent sources",
+          "Custom log retention",
+          "SOC 2 audit log export",
+          "API access for integrations"
+        ],
+        "highlighted": false
+      }
+    ],
+    "finalCta": {
+      "headline": "Start governing your AI agents today",
+      "subheadline": "Sign up now and get full control without complexity."
+    },
+    "primaryCta": "Try it Free",
+    "secondaryCta": "View Pricing",
+    "navCta": "Try it Free",
+    "socialProofLine": "Trusted by growing teams everywhere",
+    "waitlistCardTitle": "Get early access",
+    "waitlistCardSubtitle": "Be among the first to try Aigentis.",
+    "finalCtaButton": "Try it Free",
+    "features": [],
+    "testimonials": [],
+    "faq": [],
+    "screenshots": [],
+    "template": "warmth"
+  },
+  "dashboard": {
+    "navItems": [
+      {
+        "label": "Dashboard",
+        "href": "/dashboard",
+        "icon": "Layers"
+      },
+      {
+        "label": "Connect",
+        "href": "/dashboard/connect",
+        "icon": "Layers"
+      },
+      {
+        "label": "Audit",
+        "href": "/dashboard/audit",
+        "icon": "Layers"
+      },
+      {
+        "label": "Runs",
+        "href": "/dashboard/runs",
+        "icon": "Layers"
+      },
+      {
+        "label": "Settings",
+        "href": "/dashboard/settings",
+        "icon": "Layers"
+      }
+    ],
+    "features": [
+      {
+        "name": "Activity Feed",
+        "slug": "activity-feed",
+        "description": "View real-time searchable feed of AI agent actions.",
+        "table": "PREFIX_ai_actions",
+        "fields": [
+          {
+            "name": "prompt_snippet",
+            "type": "text",
+            "label": "Prompt Snippet",
+            "required": true
+          },
+          {
+            "name": "timestamp",
+            "type": "datetime",
+            "label": "Timestamp",
+            "required": true
+          },
+          {
+            "name": "cost_usd",
+            "type": "float",
+            "label": "Cost (USD)",
+            "required": true
+          },
+          {
+            "name": "approval_status",
+            "type": "enum",
+            "label": "Approval Status",
+            "required": true
+          }
+        ],
+        "crud": {
+          "create": false,
+          "read": true,
+          "update": false,
+          "delete": false
+        },
+        "stats": [
+          {
+            "label": "Total Actions Today",
+            "field": "count"
+          },
+          {
+            "label": "Flagged Actions",
+            "field": "flagged_count"
+          },
+          {
+            "label": "Approved vs Rejected",
+            "field": "approval_status_counts"
+          }
+        ],
+        "defaultSort": "timestamp DESC",
+        "searchable": [
+          "prompt_snippet",
+          "user_id",
+          "agent_id"
+        ]
+      },
+      {
+        "name": "Cost Report",
+        "slug": "cost-report",
+        "description": "Aggregated AI usage costs by user and agent.",
+        "table": "PREFIX_ai_actions",
+        "fields": [
+          {
+            "name": "user_id",
+            "type": "text",
+            "label": "User",
+            "required": true
+          },
+          {
+            "name": "agent_id",
+            "type": "text",
+            "label": "Agent Source",
+            "required": true
+          },
+          {
+            "name": "cost_usd",
+            "type": "float",
+            "label": "Total Cost",
+            "required": true
+          },
+          {
+            "name": "timestamp",
+            "type": "datetime",
+            "label": "Time Period",
+            "required": true
+          }
+        ],
+        "crud": {
+          "create": false,
+          "read": true,
+          "update": false,
+          "delete": false
+        },
+        "stats": [
+          {
+            "label": "Total Cost This Month",
+            "field": "sum_cost"
+          },
+          {
+            "label": "Average Cost Per Agent",
+            "field": "avg_cost_agent"
+          },
+          {
+            "label": "Top 5 Users by Spend",
+            "field": "top_users"
+          }
+        ],
+        "defaultSort": "timestamp DESC",
+        "searchable": [
+          "user_id",
+          "agent_id"
+        ]
+      },
+      {
+        "name": "Approvals",
+        "slug": "approvals",
+        "description": "Manage flagged AI actions and approval workflow.",
+        "table": "PREFIX_ai_actions",
+        "fields": [
+          {
+            "name": "id",
+            "type": "text",
+            "label": "Action ID",
+            "required": true
+          },
+          {
+            "name": "user_id",
+            "type": "text",
+            "label": "User",
+            "required": true
+          },
+          {
+            "name": "agent_id",
+            "type": "text",
+            "label": "Agent Source",
+            "required": true
+          },
+          {
+            "name": "flag_rule_id",
+            "type": "text",
+            "label": "Flagging Rule",
+            "required": false
+          },
+          {
+            "name": "timestamp",
+            "type": "datetime",
+            "label": "Timestamp",
+            "required": true
+          },
+          {
+            "name": "approval_status",
+            "type": "enum",
+            "label": "Approval Status",
+            "required": true
+          }
+        ],
+        "crud": {
+          "create": true,
+          "read": true,
+          "update": true,
+          "delete": true
+        },
+        "stats": [
+          {
+            "label": "Pending Approvals",
+            "field": "pending_count"
+          },
+          {
+            "label": "Approved Actions",
+            "field": "approved_count"
+          },
+          {
+            "label": "Rejected Actions",
+            "field": "rejected_count"
+          }
+        ],
+        "defaultSort": "timestamp DESC",
+        "searchable": [
+          "user_id",
+          "agent_id",
+          "flag_rule_id"
+        ]
+      }
+    ]
+  },
+  "analytics": {
+    "provider": "posthog",
+    "errorMonitoring": "sentry",
+    "capturePageViews": true,
+    "captureWaitlist": true
+  },
+  "experiments": {
+    "landingPage": {
+      "key": "landing_page_v1",
+      "cookieName": "vo_exp_landing_page",
+      "variants": [
+        {
+          "key": "control",
+          "weight": 50
+        },
+        {
+          "key": "variant_b",
+          "weight": 50,
+          "overrides": {
+            "headline": "Govern Your AI Agents with Confidence",
+            "subheadline": "Real-time audit trails, approvals, and cost tracking for AI workflows.",
+            "primaryCta": "Start Free",
+            "navCta": "Start Free",
+            "finalCtaButton": "Start Free"
+          }
+        }
+      ]
+    }
+  }
+}
